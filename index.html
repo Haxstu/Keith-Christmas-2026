@@ -14,7 +14,6 @@
   --dark-pink: #bd657e;
   --cream: #fff8ed;
   --red: #a94350;
-  --green: #617d68;
   --text: #65464a;
 }
 
@@ -72,12 +71,12 @@ p {
 }
 
 .card {
-  background: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.85);
   border: 1px solid #f3d3d8;
   border-radius: 24px;
   padding: 28px;
   width: min(100%, 650px);
-  box-shadow: 0 12px 35px rgba(150, 80, 95, .10);
+  box-shadow: 0 12px 35px rgba(150,80,95,.10);
 }
 
 button {
@@ -99,12 +98,6 @@ button:hover {
   background: var(--red);
 }
 
-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-  transform: none;
-}
-
 .secondary {
   background: #78917b;
 }
@@ -114,21 +107,10 @@ button:disabled {
   color: #94757b;
 }
 
-.music-control {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 20;
-  padding: 10px 16px;
-  font-size: .85rem;
-  background: #a94350;
-}
-
 /* PAGE 1 */
 
 .gift {
   font-size: 100px;
-  cursor: pointer;
   display: inline-block;
   animation: bounce 1.7s infinite;
 }
@@ -138,104 +120,47 @@ button:disabled {
   50% { transform: translateY(-13px) rotate(3deg); }
 }
 
-/* PAGE 2: GAME */
+/* PAGE 2: MUSIC */
 
-.game-card {
-  width: min(100%, 700px);
-}
-
-.game-stats {
-  display: flex;
-  justify-content: space-around;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 12px 0 18px;
-  font-weight: 700;
-}
-
-.game-board {
-  position: relative;
-  width: 100%;
-  height: 390px;
-  overflow: hidden;
-  border: 4px solid white;
+.music-card {
+  background: #fffaf3;
+  border: 1px solid #f0d5d9;
   border-radius: 22px;
-  background:
-    linear-gradient(to bottom, #a9c9d5 0%, #dce9e8 64%, #f7f0e8 64%, #fffaf2 100%);
-  box-shadow: inset 0 -30px 0 rgba(255,255,255,.35);
+  padding: 24px 18px;
+  margin: 24px auto;
+  max-width: 430px;
+  box-shadow: 0 8px 25px rgba(120,70,70,.10);
 }
 
-.game-board::before {
-  content: "❄     ✦       ❄       ✧       ❄";
-  position: absolute;
-  top: 18px;
-  left: 0;
-  width: 100%;
-  color: white;
-  font-size: 20px;
-  letter-spacing: 12px;
-  pointer-events: none;
+.album-art {
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  margin: 0 auto 22px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f5c9d2, #f9e6d7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  box-shadow: 0 8px 20px rgba(120,70,70,.12);
 }
 
-.game-tree {
-  position: absolute;
-  bottom: 24px;
-  left: 5%;
-  font-size: 90px;
-  pointer-events: none;
-}
-
-.game-house {
-  position: absolute;
-  bottom: 24px;
-  right: 4%;
-  font-size: 85px;
-  pointer-events: none;
-}
-
-.game-snowman {
-  position: absolute;
-  bottom: 20px;
-  left: 43%;
-  font-size: 65px;
-  pointer-events: none;
-}
-
-.hidden-item {
-  position: absolute;
-  z-index: 3;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  font-size: 30px;
-  width: 50px;
-  height: 50px;
-  opacity: .78;
-  cursor: pointer;
-  filter: drop-shadow(0 2px 2px rgba(80,50,50,.2));
-}
-
-.hidden-item:hover {
-  transform: scale(1.2);
-  background: transparent;
-}
-
-.hidden-item.found {
-  opacity: .22;
-  pointer-events: none;
-  filter: grayscale(1);
-}
-
-.hidden-item.bonus {
-  font-size: 25px;
-}
-
-.game-message {
-  min-height: 48px;
-  font-weight: 600;
+.song-title {
+  font-family: 'Playfair Display', serif;
   color: var(--red);
-  padding: 8px;
+  font-size: 1.8rem;
+  margin: 8px 0 2px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 18px;
+  accent-color: var(--dark-pink);
+}
+
+.replay-button {
+  background: #78917b;
+  margin-top: 12px;
 }
 
 /* PAGE 3: SCRAPBOOK */
@@ -279,7 +204,7 @@ button:disabled {
   font-family: 'Playfair Display', serif;
 }
 
-/* PAGE 4: MORSE CODE */
+/* PAGE 4: MORSE */
 
 .morse {
   background: #fff1e8;
@@ -289,24 +214,37 @@ button:disabled {
   line-height: 2;
   overflow-wrap: anywhere;
   font-size: .9rem;
+  text-align: left;
 }
 
-input {
-  width: min(100%, 450px);
+textarea {
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
   padding: 14px;
   border: 1px solid #e6b6c0;
   border-radius: 12px;
-  font: inherit;
-  margin: 12px 0;
+  font-family: monospace;
+  font-size: 1rem;
+  margin-top: 12px;
+  color: var(--text);
+  background: white;
 }
 
-#decodedMessage {
+.decoded {
   display: none;
   background: #fce5e9;
   border-radius: 15px;
   padding: 18px;
-  font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
+  margin-top: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.feedback {
+  min-height: 25px;
+  font-size: .9rem;
+  color: var(--dark-pink);
 }
 
 /* PAGE 5: LETTER */
@@ -332,9 +270,8 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .page { padding: 65px 12px 25px; }
+  .page { padding: 55px 12px 25px; }
   .card { padding: 20px 15px; }
-  .game-board { height: 340px; }
   .polaroid img { height: 125px; }
   .scrapbook { gap: 12px; }
   .letter { padding: 20px; }
@@ -344,89 +281,88 @@ footer {
 
 <body>
 
-<button class="music-control" id="musicButton" onclick="toggleMusic()">
-♫ Play music
-</button>
-
-<audio id="backgroundMusic" loop>
-  <source src="./christmas-instrumental.mp3" type="audio/mpeg">
-</audio>
-
-<!-- PAGE 1 -->
+<!-- PAGE 1: WELCOME -->
 
 <section class="page active" id="page1">
   <div class="card">
     <p>❄ A little something made with love ❄</p>
     <h1>Merry Christmas!</h1>
+
     <p>
       I have a little surprise waiting for you.
-      But first, you have to open your very first gift.
+      I hope you enjoy every little part of it.
     </p>
 
-    <div class="gift" onclick="goToPage(2)">🎁</div>
+    <div class="gift">🎁</div>
 
-    <p>Tap the gift to begin ♡</p>
+    <p>Ready to open your first gift?</p>
+
+    <button onclick="goToPage(2)">
+      Open your surprise ♡
+    </button>
+
     <footer>Made especially for you · Christmas 2026</footer>
   </div>
 </section>
 
-<!-- PAGE 2 -->
+<!-- PAGE 2: MUSIC DEDICATION -->
 
 <section class="page" id="page2">
-  <div class="card game-card">
-    <p>🎄 THE CHRISTMAS CHALLENGE 🎄</p>
-    <h1>Gift Hunt!</h1>
+  <div class="card">
+    <p>♫ A LITTLE SONG FOR YOU ♫</p>
+    <h1>A Song I Picked for You</h1>
+
     <p>
-      Oh no! Santa's presents are scattered around the village!
-      Find all five hidden presents before time runs out.
-      Look carefully — there are bonus stars too!
+      Before we continue, I wanted you to listen
+      to a song that reminded me of you.
     </p>
 
-    <div class="game-stats">
-      <span>🎁 Gifts: <span id="giftCount">0</span>/5</span>
-      <span>⭐ Score: <span id="score">0</span></span>
-      <span>⏰ Time: <span id="timer">45</span>s</span>
+    <div class="music-card">
+
+      <div class="album-art">
+        ♡
+      </div>
+
+      <p class="small">A little dedication</p>
+
+      <div class="song-title">Oh To Be Loved</div>
+      <p>JVKE</p>
+
+      <audio id="dedicationSong" controls preload="metadata">
+        <source src="./oh-to-be-loved.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+
+      <button class="replay-button" onclick="replaySong()">
+        ↻ Replay song
+      </button>
+
     </div>
 
-    <div class="game-board" id="gameBoard">
-      <div class="game-tree">🎄</div>
-      <div class="game-house">🏠</div>
-      <div class="game-snowman">☃️</div>
+    <p class="small">
+      You can listen, replay, or continue whenever you're ready.
+    </p>
 
-      <!-- Hidden presents -->
-      <button class="hidden-item" style="left:20%;top:25%" aria-label="Find present 1" onclick="findItem(this,'gift')">🎁</button>
-      <button class="hidden-item" style="left:68%;top:18%" aria-label="Find present 2" onclick="findItem(this,'gift')">🎁</button>
-      <button class="hidden-item" style="left:48%;top:48%" aria-label="Find present 3" onclick="findItem(this,'gift')">🎁</button>
-      <button class="hidden-item" style="left:83%;top:57%" aria-label="Find present 4" onclick="findItem(this,'gift')">🎁</button>
-      <button class="hidden-item" style="left:9%;top:64%" aria-label="Find present 5" onclick="findItem(this,'gift')">🎁</button>
-
-      <!-- Bonus stars -->
-      <button class="hidden-item bonus" style="left:43%;top:15%" aria-label="Bonus star" onclick="findItem(this,'star')">⭐</button>
-      <button class="hidden-item bonus" style="left:77%;top:37%" aria-label="Bonus star" onclick="findItem(this,'star')">⭐</button>
-      <button class="hidden-item bonus" style="left:30%;top:76%" aria-label="Bonus star" onclick="findItem(this,'star')">⭐</button>
-    </div>
-
-    <div class="game-message" id="gameMessage">
-      Tap the presents and collect bonus stars!
-    </div>
-
-    <button onclick="startGame()" id="startGameButton">Start the hunt!</button>
-    <button onclick="goToPage(3)" id="gameNext" disabled>Continue ♡</button>
+    <button onclick="goToPage(3)">
+      Continue to Scrapbook ♡
+    </button>
   </div>
 </section>
 
-<!-- PAGE 3 -->
+<!-- PAGE 3: SCRAPBOOK -->
 
 <section class="page" id="page3">
   <div class="card">
     <p>♡ LITTLE MOMENTS ♡</p>
     <h1>Our Scrapbook</h1>
+
     <p>
       A few memories that I want to keep close.
       Every picture holds a little piece of happiness.
     </p>
 
     <div class="scrapbook">
+
       <div class="polaroid">
         <img src="./memory1.JPG" alt="Our first scrapbook memory">
         <p>Our little moment ♡</p>
@@ -446,24 +382,25 @@ footer {
         <img src="./memory4.jpg" alt="Another memory together">
         <p>And many more...</p>
       </div>
+
     </div>
 
-    <button onclick="goToPage(2)" class="secondary">Back</button>
+    <button class="secondary" onclick="goToPage(2)">Back</button>
     <button onclick="goToPage(4)">Next surprise ♡</button>
   </div>
 </section>
 
-<!-- PAGE 4 -->
+<!-- PAGE 4: MORSE CODE TRANSLATOR -->
 
 <section class="page" id="page4">
   <div class="card">
     <p>🔎 A LITTLE MYSTERY 🔎</p>
-    <h1>Can You Decode This?</h1>
+    <h1>A Secret Message</h1>
 
     <p>
-      I have a secret message for you.
-      It's written in Morse code.
-      Can you figure out what it says?
+      I have something I want to tell you,
+      but I decided to write it in Morse code.
+      Let's see if you can decode it!
     </p>
 
     <div class="morse">
@@ -474,32 +411,31 @@ footer {
     </div>
 
     <p class="small">
-      Tip: A slash ( / ) separates words.
+      Copy the Morse code above into the translator below.
+      Use spaces between letters and / between words.
     </p>
 
-    <input
-      id="morseAnswer"
-      type="text"
-      placeholder="Type your decoded message here..."
-    >
+    <textarea
+      id="morseInput"
+      placeholder="Paste Morse code here..."
+    ></textarea>
 
-    <br>
-    <button onclick="checkMorse()">Decode message</button>
+    <button onclick="decodeMorse()">Decode message ♡</button>
+    <button class="secondary" onclick="clearMorse()">Clear</button>
 
-    <p id="morseFeedback" class="small"></p>
+    <p class="feedback" id="morseFeedback"></p>
 
-    <div id="decodedMessage">
-      I would choose you in every lifetime,
-      even if I were a sheep in my next one. 🐑♡
+    <div class="decoded" id="decodedMessage">
+      <p class="small">♡ YOUR SECRET MESSAGE ♡</p>
+      <h2 id="decodedText"></h2>
     </div>
 
-    <br>
-    <button onclick="goToPage(3)" class="secondary">Back</button>
+    <button class="secondary" onclick="goToPage(3)">Back</button>
     <button onclick="goToPage(5)">One last thing ♡</button>
   </div>
 </section>
 
-<!-- PAGE 5 -->
+<!-- PAGE 5: LETTER -->
 
 <section class="page" id="page5">
   <div class="card">
@@ -541,14 +477,15 @@ footer {
 
     <p>Thank you for opening every little gift. 🎄</p>
 
-    <button onclick="goToPage(1)" class="secondary">
+    <button class="secondary" onclick="goToPage(1)">
       Start again
     </button>
   </div>
 </section>
 
 <script>
-let currentPage = 1;
+
+/* PAGE NAVIGATION */
 
 function goToPage(number) {
   document.querySelectorAll('.page').forEach(page => {
@@ -556,148 +493,123 @@ function goToPage(number) {
   });
 
   document.getElementById('page' + number).classList.add('active');
-  currentPage = number;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 
-/* MUSIC */
-
-const music = document.getElementById('backgroundMusic');
-const musicButton = document.getElementById('musicButton');
-
-async function toggleMusic() {
-  if (music.paused) {
-    try {
-      await music.play();
-      musicButton.textContent = '♫ Pause music';
-    } catch (error) {
-      musicButton.textContent = '♫ Music file needed';
-    }
-  } else {
-    music.pause();
-    musicButton.textContent = '♫ Play music';
-  }
-}
-
-music.addEventListener('ended', () => {
-  musicButton.textContent = '♫ Play music';
-});
-
-/* CHRISTMAS GIFT HUNT */
-
-let giftsFound = 0;
-let score = 0;
-let timeLeft = 45;
-let gameInterval = null;
-let gameStarted = false;
-let gameFinished = false;
-
-const giftCount = document.getElementById('giftCount');
-const scoreDisplay = document.getElementById('score');
-const timerDisplay = document.getElementById('timer');
-const gameMessage = document.getElementById('gameMessage');
-const startButton = document.getElementById('startGameButton');
-const nextButton = document.getElementById('gameNext');
-
-function startGame() {
-  clearInterval(gameInterval);
-
-  giftsFound = 0;
-  score = 0;
-  timeLeft = 45;
-  gameStarted = true;
-  gameFinished = false;
-
-  giftCount.textContent = '0';
-  scoreDisplay.textContent = '0';
-  timerDisplay.textContent = '45';
-  gameMessage.textContent = 'Find all five presents! You can do it!';
-  nextButton.disabled = true;
-
-  document.querySelectorAll('.hidden-item').forEach(item => {
-    item.classList.remove('found');
-    item.disabled = false;
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
   });
-
-  startButton.textContent = 'Restart hunt';
-
-  gameInterval = setInterval(() => {
-    timeLeft--;
-    timerDisplay.textContent = timeLeft;
-
-    if (timeLeft <= 0) {
-      endGame(false);
-    }
-  }, 1000);
 }
 
-function findItem(element, type) {
-  if (!gameStarted || gameFinished || element.classList.contains('found')) {
+/* MUSIC PLAYER */
+
+const song = document.getElementById('dedicationSong');
+
+function replaySong() {
+  song.currentTime = 0;
+
+  song.play().catch(() => {
+    alert('Please press Play on the music player.');
+  });
+}
+
+/* MORSE CODE TRANSLATOR */
+
+const morseAlphabet = {
+  '.-': 'A',
+  '-...': 'B',
+  '-.-.': 'C',
+  '-..': 'D',
+  '.': 'E',
+  '..-.': 'F',
+  '--.': 'G',
+  '....': 'H',
+  '..': 'I',
+  '.---': 'J',
+  '-.-': 'K',
+  '.-..': 'L',
+  '--': 'M',
+  '-.': 'N',
+  '---': 'O',
+  '.--.': 'P',
+  '--.-': 'Q',
+  '.-.': 'R',
+  '...': 'S',
+  '-': 'T',
+  '..-': 'U',
+  '...-': 'V',
+  '.--': 'W',
+  '-..-': 'X',
+  '-.--': 'Y',
+  '--..': 'Z',
+  '-----': '0',
+  '.----': '1',
+  '..---': '2',
+  '...--': '3',
+  '....-': '4',
+  '.....': '5',
+  '-....': '6',
+  '--...': '7',
+  '---..': '8',
+  '----.': '9',
+  '.-.-.-': '.',
+  '--..--': ',',
+  '..--..': '?',
+  '-.-.--': '!',
+  '-..-.': '/'
+};
+
+function decodeMorse() {
+  const input = document.getElementById('morseInput').value.trim();
+  const feedback = document.getElementById('morseFeedback');
+  const resultBox = document.getElementById('decodedMessage');
+  const resultText = document.getElementById('decodedText');
+
+  if (!input) {
+    feedback.textContent = 'Please enter some Morse code first.';
+    resultBox.style.display = 'none';
     return;
   }
 
-  element.classList.add('found');
-  element.disabled = true;
+  const words = input.split('/').map(word => word.trim());
 
-  if (type === 'gift') {
-    giftsFound++;
-    score += 10;
-    gameMessage.textContent = 'Yay! You found a present! 🎁';
-  } else {
-    score += 5;
-    gameMessage.textContent = 'Bonus star! +5 points! ⭐';
-  }
+  let decodedWords = [];
+  let hasError = false;
 
-  giftCount.textContent = giftsFound;
-  scoreDisplay.textContent = score;
+  words.forEach(word => {
+    const letters = word.split(/\s+/).filter(Boolean);
 
-  if (giftsFound === 5) {
-    endGame(true);
-  }
-}
+    const decodedLetters = letters.map(code => {
+      if (morseAlphabet[code]) {
+        return morseAlphabet[code];
+      }
 
-function endGame(won) {
-  clearInterval(gameInterval);
-  gameFinished = true;
-  gameStarted = false;
+      hasError = true;
+      return '?';
+    });
 
-  if (won) {
-    gameMessage.textContent =
-      'YOU DID IT! 🎉 All five presents found! Your score: ' + score;
-    nextButton.disabled = false;
-    startButton.textContent = 'Play again';
-  } else {
-    gameMessage.textContent =
-      'Time is up! You found ' + giftsFound +
-      ' out of 5 presents. Try again!';
-    startButton.textContent = 'Try again';
-  }
-}
+    decodedWords.push(decodedLetters.join(''));
+  });
 
-/* MORSE MESSAGE */
-
-const correctAnswer =
-  'I WOULD CHOOSE YOU IN EVERY LIFETIME EVEN IF I WERE A SHEEP IN MY NEXT ONE';
-
-function checkMorse() {
-  const answer = document.getElementById('morseAnswer').value
-    .toUpperCase()
-    .replace(/[^A-Z ]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const feedback = document.getElementById('morseFeedback');
-  const decoded = document.getElementById('decodedMessage');
-
-  if (answer === correctAnswer) {
-    feedback.textContent = 'You solved it! ♡';
-    decoded.style.display = 'block';
-  } else {
+  if (hasError) {
     feedback.textContent =
-      'Not quite! Take another look at the Morse code. You can do it!';
-    decoded.style.display = 'none';
+      'Some Morse symbols were not recognized. Please check the dots and dashes.';
+    resultBox.style.display = 'none';
+    return;
   }
+
+  const message = decodedWords.join(' ');
+
+  resultText.textContent = message;
+  resultBox.style.display = 'block';
+  feedback.textContent = 'Message successfully decoded! ♡';
 }
+
+function clearMorse() {
+  document.getElementById('morseInput').value = '';
+  document.getElementById('morseFeedback').textContent = '';
+  document.getElementById('decodedMessage').style.display = 'none';
+}
+
 </script>
 
 </body>
