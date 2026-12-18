@@ -148,13 +148,12 @@ button:hover {
   transform: rotate(2deg);
 }
 
-.photo-placeholder {
-  height: 125px;
-  background: #f9e4e1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 38px;
+.polaroid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
 }
 
 .polaroid p {
@@ -306,27 +305,30 @@ textarea {
       Here are a few memories I'd love to share with you.
     </p>
 
-    <div class="scrapbook">
 
-      <div class="polaroid">
-        <div class="photo-placeholder">📷</div>
-        <p>Our little moment ♡</p>
-      </div>
+<div class="scrapbook">
 
-      <div class="polaroid">
-        <div class="photo-placeholder">🌷</div>
-        <p>A memory to keep</p>
-      </div>
+  <div class="polaroid">
+    <img src="Memory%201.jpeg" alt="Our little moment">
+    <p>Our little moment ♡</p>
+  </div>
 
-      <div class="polaroid">
-        <div class="photo-placeholder">☁️</div>
-        <p>One of my favorites</p>
-      </div>
+  <div class="polaroid">
+    <img src="memory2.jpg" alt="A memory to keep">
+    <p>A memory to keep</p>
+  </div>
 
-      <div class="polaroid">
-        <div class="photo-placeholder">❤️</div>
-        <p>And many more...</p>
-      </div>
+  <div class="polaroid">
+    <img src="memory3.jpg" alt="One of my favorites">
+    <p>One of my favorites</p>
+  </div>
+
+  <div class="polaroid">
+    <img src="Memory%204.jpg" alt="And many more">
+    <p>And many more...</p>
+  </div>
+
+</div>
 
     </div>
 
