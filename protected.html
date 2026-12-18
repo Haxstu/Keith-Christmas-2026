@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Christmas Surprise ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink: #e9a8b8;
+  --dark-pink: #bd657e;
+  --cream: #fff8ed;
+  --red: #a94350;
+  --text: #65464a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, #ffe1e8, transparent 40%),
+    linear-gradient(135deg, #fff5ed, #fce4e8);
+  text-align: center;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 45px 18px;
+  animation: appear .65s ease;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 7vw, 3.5rem);
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+h2 {
+  color: var(--red);
+  font-size: 2rem;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.card {
+  background: rgba(255,255,255,.85);
+  border: 1px solid #f3d3d8;
+  border-radius: 24px;
+  padding: 28px;
+  width: min(100%, 650px);
+  box-shadow: 0 12px 35px rgba(150,80,95,.10);
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin: 9px;
+  background: var(--dark-pink);
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: var(--red);
+}
+
+.secondary {
+  background: #78917b;
+}
+
+.small {
+  font-size: .85rem;
+  color: #94757b;
+}
+
+/* PAGE 1 */
+
+.gift {
+  font-size: 100px;
+  display: inline-block;
+  animation: bounce 1.7s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-13px) rotate(3deg); }
+}
+
+/* PAGE 2: MUSIC */
+
+.music-card {
+  background: #fffaf3;
+  border: 1px solid #f0d5d9;
+  border-radius: 22px;
+  padding: 24px 18px;
+  margin: 24px auto;
+  max-width: 430px;
+  box-shadow: 0 8px 25px rgba(120,70,70,.10);
+}
+
+.album-art {
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  margin: 0 auto 22px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f5c9d2, #f9e6d7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  box-shadow: 0 8px 20px rgba(120,70,70,.12);
+}
+
+.song-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--red);
+  font-size: 1.8rem;
+  margin: 8px 0 2px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 18px;
+  accent-color: var(--dark-pink);
+}
+
+.replay-button {
+  background: #78917b;
+  margin-top: 12px;
+}
+
+/* PAGE 3: SCRAPBOOK */
+
+.scrapbook {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.polaroid {
+  background: white;
+  padding: 10px 10px 18px;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(100,50,50,.15);
+  transform: rotate(-2deg);
+  transition: .3s;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0) scale(1.04);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  display: block;
+  background: #fff5f5;
+}
+
+.polaroid p {
+  margin: 12px 0 0;
+  font-family: 'Playfair Display', serif;
+}
+
+/* PAGE 4: MORSE */
+
+.morse {
+  background: #fff1e8;
+  padding: 18px;
+  border-radius: 15px;
+  font-family: monospace;
+  line-height: 2;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+  text-align: left;
+}
+
+textarea {
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid #e6b6c0;
+  border-radius: 12px;
+  font-family: monospace;
+  font-size: 1rem;
+  margin-top: 12px;
+  color: var(--text);
+  background: white;
+}
+
+.decoded {
+  display: none;
+  background: #fce5e9;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.feedback {
+  min-height: 25px;
+  font-size: .9rem;
+  color: var(--dark-pink);
+}
+
+/* PAGE 5: LETTER */
+
+.letter {
+  text-align: left;
+  background: #fffaf0;
+  border: 1px solid #efd9c9;
+  border-radius: 5px;
+  padding: 30px;
+  line-height: 1.9;
+  box-shadow: 0 8px 20px rgba(100,50,50,.08);
+}
+
+.letter p {
+  margin-bottom: 18px;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: .8rem;
+  color: #a17d82;
+}
+
+@media (max-width: 480px) {
+  .page { padding: 55px 12px 25px; }
+  .card { padding: 20px 15px; }
+  .polaroid img { height: 125px; }
+  .scrapbook { gap: 12px; }
+  .letter { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="page active" id="page1">
+  <div class="card">
+    <p>❅.⁺₊ A little something made with love  ⋆⁺₊❅。</p>
+    <h1>Merry Christmas!</h1>
+
+    <p>
+      I have a little surprise waiting for you.
+      I hope you enjoy every little part of it.
+    </p>
+
+    <div class="gift">🎁</div>
+
+    <p>Ready to open your first gift?</p>
+
+    <button onclick="goToPage(2)">
+      Open your surprise ♡
+    </button>
+
+    <footer>Made especially for you · Christmas 2026</footer>
+  </div>
+</section>
+
+<!-- PAGE 2: MUSIC DEDICATION -->
+
+<section class="page" id="page2">
+  <div class="card">
+    <p>♫ A LITTLE SONG FOR YOU ♫</p>
+    <h1>A Song I Picked for You</h1>
+
+    <p>
+      Before we continue, I wanted you to listen
+      to a song that reminded me of you.
+    </p>
+
+    <div class="music-card">
+
+      <div class="album-art">
+        ♡
+      </div>
+
+      <p class="small">A little dedication</p>
+
+      <div class="song-title">Oh To Be Loved</div>
+      <p>JVKE</p>
+
+      <audio id="dedicationSong" controls preload="metadata">
+        <source src="./oh-to-be-loved.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+
+      <button class="replay-button" onclick="replaySong()">
+        ↻ Replay song
+      </button>
+
+    </div>
+
+    <p class="small">
+      You can listen, replay, or continue whenever you're ready.
+    </p>
+
+    <button onclick="goToPage(3)">
+      Continue to Scrapbook ♡
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 3: SCRAPBOOK -->
+
+<section class="page" id="page3">
+  <div class="card">
+    <p>♡ LITTLE MOMENTS ♡</p>
+    <h1>Our Scrapbook</h1>
+
+    <p>
+      A few memories that I want to keep close.
+      Every picture holds a little piece of happiness.
+    </p>
+
+    <div class="scrapbook">
+
+      <div class="polaroid">
+        <img src="./memory1.JPG" alt="Our first scrapbook memory">
+        <p>Our little moment ♡</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="./memory2.jpg" alt="Another special memory">
+        <p>A memory to keep</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="./memory3.jpeg" alt="One of my favorite memories">
+        <p>One of my favorites</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="./memory4.jpg" alt="Another memory together">
+        <p>And many more...</p>
+      </div>
+
+    </div>
+
+    <button class="secondary" onclick="goToPage(2)">Back</button>
+    <button onclick="goToPage(4)">Next surprise ♡</button>
+  </div>
+</section>
+
+<!-- PAGE 4: MORSE CODE TRANSLATOR -->
+
+<section class="page" id="page4">
+  <div class="card">
+    <p>🔎 A LITTLE MYSTERY 🔎</p>
+    <h1>A Secret Message</h1>
+
+    <p>
+      I have something I want to tell you,
+      but I decided to write it in Morse code.
+      Let's see if you can decode it!
+    </p>
+
+    <div class="morse">
+      .. / .-- --- ..- .-.. -.. / -.-. .... --- --- ... . / -.-- --- ..- /
+      .. -. / . ...- . .-. -.-- / .-.. .. ..-. . - .. -- . /
+      . ...- . -. / .. ..-. / .. / .-- . .-. . / .- / ... .... . . .--. /
+      .. -. / -- -.-- / -. . -..- - / --- -. .
+    </div>
+
+    <p class="small">
+      Copy the Morse code above into the translator below.
+      Use spaces between letters and / between words.
+    </p>
+
+    <textarea
+      id="morseInput"
+      placeholder="Paste Morse code here..."
+    ></textarea>
+
+    <button onclick="decodeMorse()">Decode message ♡</button>
+    <button class="secondary" onclick="clearMorse()">Clear</button>
+
+    <p class="feedback" id="morseFeedback"></p>
+
+    <div class="decoded" id="decodedMessage">
+      <p class="small">♡ YOUR SECRET MESSAGE ♡</p>
+      <h2 id="decodedText"></h2>
+    </div>
+
+    <button class="secondary" onclick="goToPage(3)">Back</button>
+    <button onclick="goToPage(5)">One last thing ♡</button>
+  </div>
+</section>
+
+<!-- PAGE 5: LETTER -->
+
+<section class="page" id="page5">
+  <div class="card">
+    <p>♡ FOR YOU ♡</p>
+    <h1>A Little Christmas Letter</h1>
+
+    <div class="letter">      
+<p>Dear Keith,</p>
+
+<p>
+  Merry Christmas! 🌸
+</p>
+
+<p>
+  I hope you love the website I made just for you.
+  Feeling ko naisip mong wala na yung Morse codes ko
+  para sa'yo after receiving my gift, hehe.
+  TOO BAD BOI! 😛
+</p>
+
+<p>
+  Sana magustuhan mo rin yung regalo ko sa'yong jacket.
+  Pinagplanuhan ko talaga yung gift mo simula November pa,
+  hehe. I didn't expect na gusto mo rin pala bumili ng
+  ganitong klaseng jacket from H&M, specifically yung
+  white one.
+</p>
+
+<p>
+  You told me you were going to save money to buy the
+  jacket you've been wanting, and sabi ko sa sarili ko,
+  "Shet, paano naman yung regalo ko? Huhu..." Kaya
+  sinabihan pa nga kitang huwag ka munang bumili HAHAHAHA.
+  Pero napaisip din ako na I'll let you do whatever you
+  want because you can have as many jackets as you want
+  naman, hehe.
+</p>
+
+<p>
+  I just hope that when I finally give you your gift,
+  the jacket fits you because I'm honestly not even sure
+  if I got the right size. 😟
+</p>
+
+<p>
+  Anyways, tama na ang chika! Thankyuu for being part
+  of my days, for all the memories we've made, and for
+  the little moments that have become so special to me.
+</p>
+
+<p>
+  I hope this Christmas brings you happiness, peace,
+  and plenty of reasons to smile. I hope you enjoy this
+  little surprise as much as I enjoyed making it for you.
+  Every little detail was made with you in mind, and I
+  hope you can feel that.
+</p>
+
+<p>
+  I know we've had our fair share of ups and downs
+  throughout our time in college, but I'm glad that none
+  of our problems ever got the best of us. I'm happy that
+  despite everything we've been through, our relationship
+  is still standing strong.
+</p>
+
+<p>
+  I just want you to know that I will always love you
+  deeply. And even if you don't always see me...
+  edi nabubulag ka na. EME. HAHAHAHA.
+</p>
+
+<p>
+  Nandito lang ako palagi para suportahan ka, baby.
+  I hope you continue pursuing the things you dream of,
+  growing into the person you want to become, and finding
+  happiness in everything you do.
+</p>
+
+<p>
+  Thankyuu for being you, my love.
+</p>
+
+<p>
+  Merry Christmas once again!
+</p>
+
+<p>
+  I love you. MWAAAA! 🩷
+</p>
+
+<div style="text-align: center; width: 100%;">
+
+  <p>Thank you for opening every little gift. 🎄</p>
+
+  <button class="secondary" onclick="goToPage(1)">
+    Start again
+  </button>
+
+</div>  
+    
+    </div>
+</section>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function goToPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number).classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+/* MUSIC PLAYER */
+
+const song = document.getElementById('dedicationSong');
+
+function replaySong() {
+  song.currentTime = 0;
+
+  song.play().catch(() => {
+    alert('Please press Play on the music player.');
+  });
+}
+
+/* MORSE CODE TRANSLATOR */
+
+const morseAlphabet = {
+  '.-': 'A',
+  '-...': 'B',
+  '-.-.': 'C',
+  '-..': 'D',
+  '.': 'E',
+  '..-.': 'F',
+  '--.': 'G',
+  '....': 'H',
+  '..': 'I',
+  '.---': 'J',
+  '-.-': 'K',
+  '.-..': 'L',
+  '--': 'M',
+  '-.': 'N',
+  '---': 'O',
+  '.--.': 'P',
+  '--.-': 'Q',
+  '.-.': 'R',
+  '...': 'S',
+  '-': 'T',
+  '..-': 'U',
+  '...-': 'V',
+  '.--': 'W',
+  '-..-': 'X',
+  '-.--': 'Y',
+  '--..': 'Z',
+  '-----': '0',
+  '.----': '1',
+  '..---': '2',
+  '...--': '3',
+  '....-': '4',
+  '.....': '5',
+  '-....': '6',
+  '--...': '7',
+  '---..': '8',
+  '----.': '9',
+  '.-.-.-': '.',
+  '--..--': ',',
+  '..--..': '?',
+  '-.-.--': '!',
+  '-..-.': '/'
+};
+
+function decodeMorse() {
+  const input = document.getElementById('morseInput').value.trim();
+  const feedback = document.getElementById('morseFeedback');
+  const resultBox = document.getElementById('decodedMessage');
+  const resultText = document.getElementById('decodedText');
+
+  if (!input) {
+    feedback.textContent = 'Please enter some Morse code first.';
+    resultBox.style.display = 'none';
+    return;
+  }
+
+  const words = input.split('/').map(word => word.trim());
+
+  let decodedWords = [];
+  let hasError = false;
+
+  words.forEach(word => {
+    const letters = word.split(/\s+/).filter(Boolean);
+
+    const decodedLetters = letters.map(code => {
+      if (morseAlphabet[code]) {
+        return morseAlphabet[code];
+      }
+
+      hasError = true;
+      return '?';
+    });
+
+    decodedWords.push(decodedLetters.join(''));
+  });
+
+  if (hasError) {
+    feedback.textContent =
+      'Some Morse symbols were not recognized. Please check the dots and dashes.';
+    resultBox.style.display = 'none';
+    return;
+  }
+
+  const message = decodedWords.join(' ');
+
+  resultText.textContent = message;
+  resultBox.style.display = 'block';
+  feedback.textContent = 'Message successfully decoded! ♡';
+}
+
+function clearMorse() {
+  document.getElementById('morseInput').value = '';
+  document.getElementById('morseFeedback').textContent = '';
+  document.getElementById('decodedMessage').style.display = 'none';
+}
+
+</script>
+
+</body>
+</html>
