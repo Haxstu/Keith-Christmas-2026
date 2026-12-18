@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Christmas Surprise ♡</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, serif;
+      background: #fff3ed;
+      color: #8b3546;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .container {
+      background: #fffaf5;
+      border: 2px solid #edc4c1;
+      border-radius: 25px;
+      padding: 40px 25px;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 8px 25px #d9a6a633;
+    }
+
+    .decor {
+      font-size: 25px;
+      letter-spacing: 8px;
+    }
+
+    h1 {
+      color: #a43e50;
+      font-size: 32px;
+      margin: 22px 0 12px;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .gift {
+      background: none;
+      border: none;
+      font-size: 85px;
+      cursor: pointer;
+      margin: 20px 0;
+      transition: transform 0.3s;
+    }
+
+    .gift:hover {
+      transform: scale(1.15) rotate(-5deg);
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .reveal {
+      display: none;
+      margin-top: 20px;
+      animation: appear 1s ease;
+    }
+
+    .reveal h2 {
+      color: #a43e50;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #b47b7b;
+      margin-top: 25px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="decor">❄ ♡ ❄</div>
+
+    <h1>Merry Christmas!</h1>
+
+    <p>
+      I made something little and special for you.
+      Are you ready to open it?
+    </p>
+
+    <button class="gift" onclick="openGift()">
+      🎁
+    </button>
+
+    <p>Tap the present to unwrap your surprise!</p>
+
+    <div class="reveal" id="reveal">
+      <h2>Surprise! ♡</h2>
+
+      <p>
+        To my favorite person,
+        <br>
+        I have a little Christmas adventure prepared
+        just for you.
+      </p>
+
+      <p>
+        I hope you enjoy every little piece of it.
+      </p>
+
+      <p>With love, always. ❤️</p>
+    </div>
+
+    <div class="small">
+      Made with love this Christmas · 2026
+    </div>
+
+  </main>
+
+  <script>
+    function openGift() {
+      document.getElementById("reveal").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
